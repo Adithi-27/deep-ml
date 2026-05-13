@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-11-29T13:11:45.810Z",
+  "items": {
+    "problem:1": {
+      "kind": "problem",
+      "id": "1",
+      "title": "Matrix-Vector Dot Product",
+      "difficulty": "easy",
+      "category": "Linear Algebra",
+      "url": "https://www.deep-ml.com/problems/1",
+      "path": "problems/0001-matrix-vector-dot-product",
+      "first_solved_at": "2026-05-13T06:17:23.296Z",
+      "last_pushed_at": "2026-05-13T06:17:23.296Z",
+      "language": "python",
+      "lines": 14
+    },
+    "problem:116": {
+      "kind": "problem",
+      "id": "116",
+      "title": "Derivative of a Polynomial",
+      "difficulty": "easy",
+      "category": "Calculus",
+      "url": "https://www.deep-ml.com/problems/116",
+      "path": "problems/0116-derivative-of-a-polynomial",
+      "first_solved_at": "2026-05-13T06:29:17.550Z",
+      "last_pushed_at": "2026-05-13T06:29:17.550Z",
+      "language": "python",
+      "lines": 2
+    },
+    "problem:2": {
+      "kind": "problem",
+      "id": "2",
+      "title": "Transpose of a Matrix",
+      "difficulty": "easy",
+      "category": "Linear Algebra",
+      "url": "https://www.deep-ml.com/problems/2",
+      "path": "problems/0002-transpose-of-a-matrix",
+      "first_solved_at": "2026-05-13T06:56:40.804Z",
+      "last_pushed_at": "2026-05-13T06:56:40.804Z",
+      "language": "python",
+      "lines": 22
+    }
+  }
+}
