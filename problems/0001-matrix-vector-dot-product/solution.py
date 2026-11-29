@@ -1,13 +1,20 @@
-def matrix_dot_vector(a: list[list[int|float]], b: list[int|float]) -> list[int|float]:
-	# check if matrix columns match or not
-	if len(a[0]) != len(b):
-		return -1
-	result = []
 
-	# compare dot products for each row
-	for row in a:
-		dot_product = 0
-		for i in range(len(b)):
-			dot_product += row[i] *b[i]
-		result.append(dot_product)
-	return result
+import torch
+
+def matrix_dot_vector(a, b) -> torch.Tensor:
+    """
+    Compute the product of matrix a and vector b.
+    Returns a 1-D tensor or tensor(-1) if dimensions mismatch.
+    """
+    a = torch.as_tensor(a)
+    b = torch.as_tensor(b, dtype=a.dtype, device=a.device)
+
+    # Check dimensions
+    if a.ndim != 2 or b.ndim != 1:
+        return torch.tensor(-1)
+
+    # Check compatibility: (n, m) @ (m,) -> (n,)
+    if a.shape[1] != b.shape[0]:
+        return torch.tensor(-1)
+
+    return torch.mv(a, b)
