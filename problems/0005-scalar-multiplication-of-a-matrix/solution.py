@@ -1,11 +1,20 @@
-import numpy as np
-def scalar_multiply(matrix: list[list[int|float]], scalar: int|float) -> list[list[int|float]]:
-    rows = len(matrix)
-    cols = len(matrix[0]) if rows>0 else 0
-    result = []
+import torch
+
+def scalar_multiply(matrix, scalar) -> torch.Tensor:
+    """
+    Multiply each element of a 2D matrix by a scalar using PyTorch.
+    Inputs can be Python lists, NumPy arrays, or torch Tensors.
+    Returns a 2D tensor of the same shape.
+    """
+    # Convert input to tensor
+    m_t = torch.as_tensor(matrix, dtype=torch.float)
+    rows, cols = m_t.shape
+    result = torch.empty(
+        (rows,cols),
+        dtype=m_t.dtype,
+        device=m_t.device
+    )
     for i in range(rows):
-        new_row = []
         for j in range(cols):
-            new_row.append(matrix[i][j]*scalar)
-        result.append(new_row)
+            result[i, j] = m_t[i, j] * scalar
     return result
