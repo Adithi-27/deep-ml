@@ -1,18 +1,19 @@
-import numpy as np
-def inverse_2x2(matrix: list[list[float]]) -> list[list[float]] | None:
+import torch
+
+def inverse_2x2(matrix) -> torch.Tensor | None:
     """
-    Calculate the inverse of a 2x2 matrix.
+    Compute the inverse of a 2x2 matrix using PyTorch.
     
     Args:
-        matrix: A 2x2 matrix represented as [[a, b], [c, d]]
+        matrix: A 2x2 matrix (can be list, numpy array, or torch.Tensor)
     
     Returns:
-        The inverse matrix as a 2x2 list, or None if the matrix is singular
-        (i.e., determinant equals zero)
+        A 2x2 tensor containing the inverse, or None if the matrix is singular
     """
-    (a,b),(c,d) = matrix
+    m = torch.as_tensor(matrix, dtype=torch.float)
+    a, b, c, d = m[0,0], m[0,1], m[1,0], m[1,1]
     det = a*d-b*c
     if det == 0:
         return None
-    inv = np.array([[d, -b],[-c, a]])/det
-    return inv.tolist()
+    inv = torch.stack([torch.stack([d, -b]), torch.stack([-c, a])])/ det
+    return inv
