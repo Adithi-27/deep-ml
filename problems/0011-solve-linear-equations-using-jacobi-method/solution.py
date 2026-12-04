@@ -1,12 +1,18 @@
-import numpy as np
-def solve_jacobi(A: np.ndarray, b: np.ndarray, n: int) -> list:
-    A = np.array(A, dtype=float)
-    b = np.array(b, dtype=float)
-    x = np.zeros(len(b))
-    D = np.diag(A) # extracts diagonals
-    R = A - np.diagflat(D) # Remove diagonal elements
-    for _ in range(n):
-        x_new = (b-R@x)/D 
-        x = x_new
+import torch
 
-    return np.round(x, 4)
+def solve_jacobi(A, b, n) -> torch.Tensor:
+    """
+    Solve Ax = b using the Jacobi iterative method for n iterations.
+    A: (m,m) tensor; b: (m,) tensor; n: number of iterations.
+    Returns a 1-D tensor of length m, rounded to 4 decimals.
+    """
+    A_t = torch.as_tensor(A, dtype=torch.float)
+    b_t = torch.as_tensor(b, dtype=torch.float)
+    x = torch.diag(A)
+    D = torch.diag(A)
+    R = A - torch.diag(D)
+    for _ in range(n):
+        x_new = (b - R@x)/D 
+        x = x_new
+    return torch.round(x, decimals=1)
+    
