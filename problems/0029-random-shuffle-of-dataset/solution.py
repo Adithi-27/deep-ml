@@ -1,7 +1,12 @@
-import numpy as np
+import torch
+from typing import Tuple
 
-def shuffle_data(X, y, seed=None):
-    if seed is not None:
-        np.random.seed(seed)
-    idx = np.random.permutation(X.shape[0])
-    return X[idx], y[idx]
+def shuffle_data(X, y, seed=None) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Randomly shuffle X and y together, maintaining the correspondence between samples.
+    """
+    X_t, y_t = torch.as_tensor(X), torch.as_tensor(y)
+    rng = np.random.default_rng(seed)
+    idx = torch.as_tensor(rng.permutation(X_t.shape[0]))
+    return X_t[idx], y_t[idx]
+    
