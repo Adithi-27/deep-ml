@@ -22,6 +22,7 @@ def optimizer_step(param, grad, state, lr):
     beta1 = 0.9
     beta2 = 0.999
     eps = 1e-8
+    weight_decay = 1e-4
     if len(state)==0:
         state = {"m" : np.zeros_like(param),
                  "v" : np.zeros_like(param),
@@ -33,7 +34,8 @@ def optimizer_step(param, grad, state, lr):
     v = beta2*v+(1-beta2)*(grad**2)
     m_hat = m/(1-beta1**t)
     v_hat = v/(1-beta2**t)
-    new_param = param - lr * m_hat/(np.sqrt(v_hat)+eps)
+    adam_update = m_hat/(np.sqrt(v_hat)+eps)
+    new_param = param - lr * (adam_update + weight_decay*param)
     state = {"m":m,
              "v":v,
              "t":t}
