@@ -1,29 +1,29 @@
-import numpy as np
+import torch
+from typing import List
 
-def compute_tf_idf(corpus, query):
-    """
-    Compute TF-IDF scores for a query against a corpus of documents.
-    
-    :param corpus: List of documents, where each document is a list of words
-    :param query: List of words in the query
-    :return: List of lists containing TF-IDF scores for the query words in each document
-    """
+def compute_tf_idf(corpus: List[List[str]], query: List[str]) -> torch.Tensor:
     N = len(corpus)
+    Q = len(query)
     if N == 0:
-        return []
-
-    doc_length = np.array([len(doc) for doc in corpus])
-    tf = np.zeros((N, len(query)))
-    for i, doc in enumerate (corpus):
-        for j, word in enumerate (query):
-            if doc_length[i] > 0:
-                tf[i,j] = doc.count(word)/doc_length[i]
-
-    df = np.array([
-        sum(word in doc for doc in corpus)
-        for word in query
-    ])
-
-    idf = np.log((N+1)/(df+1))+1
+        return torch.zeros((0, Q), dtype=torch.float32)
+    doc_lengths = torch.tensor(
+        [len(doc) for doc in corpus],
+        dtype=torch.float32
+    )
+    counts = torch.tensor(
+        [
+            [doc.count(word) for word in query]
+            for doc in corpus
+        ],
+        dtype=torch.float32
+    )
+    tf = torch.where(
+        doc_lengths[:, None] > 0,
+        counts / doc_lengths[:, None].clamp(min=1),
+        torch.zeros_like(counts)
+    )
+    df = (counts > 0).sum(dim=0)
+    idf = torch.log((N + 1) / (df + 1)) + 1
     tfidf = tf * idf
-    return np.round(tfidf, 5).tolist()
+    tfidf = torch.round(tfidf * 100000) / 100000
+    return tfidf
